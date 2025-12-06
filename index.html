@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Movie Recommender</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Simple basic styling -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        select {
+            min-width: 260px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #4b5563;
+            background: #111827;
+            color: #e5e7eb;
+        }
+
+        button {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .results-title {
+            margin: 10px 0 20px;
+            font-size: 1.2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+        }
+
+        .movie-card {
+            background: #020617;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .movie-card h3 {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Movie Recommender System</h1>
+
+    <form method="POST">
+        <select name="movie_name">
+            {% for title in movie_titles %}
+                <option value="{{ title }}" {% if selected_movie == title %}selected{% endif %}>
+                    {{ title }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Recommend</button>
+    </form>
+
+    {% if selected_movie %}
+        <div class="results-title">
+            Showing recommendations for: <strong>{{ selected_movie }}</strong>
+        </div>
+    {% endif %}
+
+    <div class="grid">
+        {% for title, poster in pairs %}
+            <div class="movie-card">
+                <img src="{{ poster }}" alt="{{ title }} poster">
+                <h3>{{ title }}</h3>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
